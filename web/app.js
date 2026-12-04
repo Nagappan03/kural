@@ -228,8 +228,9 @@ $("typeForm").onsubmit = async (e) => {
 };
 $("settingsBtn").onclick = () => $("settings").showModal();
 
-fetch("/healthz").then((r) => r.json()).then((h) => {
-  $("modelPill").textContent = h.model + (h.version ? " · " + h.version : ""); $("storePill").textContent = h.store; $("storeHint").textContent = h.store + " · live stock";
+// Cloud Run reserves /healthz, so the page asks /api/health.
+fetch("/api/health").then((r) => r.json()).then((h) => {
+  if (h.version) $("modelPill").textContent = "Gemini Live · " + h.version.split(" ")[0]; $("storePill").textContent = h.store; $("storeHint").textContent = h.store + " · live stock";
 }).catch(() => {});
 loadStore(); pollApprovals();
 setInterval(pollApprovals, 3000); setInterval(loadStore, 10000);

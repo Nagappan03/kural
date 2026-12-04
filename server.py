@@ -14,7 +14,7 @@ from agent.agent import root_agent
 from agent import approvals
 
 APP = "kural"
-VERSION = "v3 (Dec 3)"
+VERSION = "v4 (Dec 4)"
 runner = InMemoryRunner(agent=root_agent, app_name=APP)
 app = FastAPI()
 
@@ -104,6 +104,7 @@ def store():
     from agent.agent import st
     return st.list_products()
 
+@app.get("/api/health")
 @app.get("/healthz")
 def healthz():
     from agent.agent import st

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kural · Voice back office for Shopify</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">கு</div>
+    <div>
+      <div class="name">Kural</div>
+      <div class="tag">Voice back office for Shopify · Tamil · Hindi · English</div>
+    </div>
+  </div>
+  <div class="pills">
+    <span class="pill" id="storePill">Demo store</span>
+    <span class="pill" id="modelPill">Gemini Live</span>
+    <span class="pill status" id="statusPill"><i></i><b>Ready</b></span>
+    <button class="icon" id="settingsBtn" title="Shopify admin baselines">⚙</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="card convo">
+    <div class="card-h"><h2>Conversation</h2><span class="hint">Speak naturally. Interrupt or correct any time.</span></div>
+    <div class="chat" id="chat">
+      <div class="empty" id="chatEmpty">
+        <div class="big">“Red cotton saree stock-la 3 add pannunga”</div>
+        <div>Press the mic and talk the way you would to your shop staff.</div>
+      </div>
+    </div>
+    <div class="composer">
+      <button class="mic" id="talk" aria-label="Start talking"><span class="ring" id="ring"></span><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-2.1A7 7 0 0 0 19 12h-2Z"/></svg></button>
+      <div class="micLabel" id="micLabel">Tap to talk</div>
+      <form class="type" id="typeForm"><input id="typed" placeholder="Or type a request…" autocomplete="off"><button>Send</button></form>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="kpis">
+      <div class="kpi"><div class="v" id="kTasks">0</div><div class="l">Tasks done by voice</div></div>
+      <div class="kpi"><div class="v" id="kAvg">–</div><div class="l">Avg time per task</div></div>
+      <div class="kpi accent"><div class="v" id="kFaster">–</div><div class="l">Faster than Shopify admin</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Owner approvals</h2><span class="count" id="apCount">0</span></div>
+      <div id="approvals" class="list"><div class="muted">Nothing waiting. Refunds over ₹2,000 land here.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Action log</h2><span class="hint">Every backend call, with latency</span></div>
+      <div id="timeline" class="list timeline"><div class="muted">Actions appear here as Kural works.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h2>Store</h2><span class="hint" id="storeHint">Live stock</span></div>
+      <table class="inv"><thead><tr><th>Product</th><th>Price</th><th>Stock</th></tr></thead><tbody id="inv"></tbody></table>
+    </div>
+  </section>
+</main>
+
+<dialog id="settings">
+  <form method="dialog">
+    <h3>Shopify admin baselines</h3>
+    <p class="muted">Do each task once in the Shopify admin and enter how many seconds it took. Kural compares every spoken task against it.</p>
+    <label>Stock update <span><input id="b_stock" inputmode="decimal"> s</span></label>
+    <label>COD order <span><input id="b_order" inputmode="decimal"> s</span></label>
+    <label>Mark fulfilled <span><input id="b_fulfil" inputmode="decimal"> s</span></label>
+    <label>Refund <span><input id="b_refund" inputmode="decimal"> s</span></label>
+    <button>Done</button>
+  </form>
+</dialog>
+<script src="app.js?v=3"></script>
+</body>
+</html>
